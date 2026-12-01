@@ -1,0 +1,5 @@
+node_modules/
+.git/
+.wrangler/
+functions/node_modules/
+*.log

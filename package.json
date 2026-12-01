@@ -1,0 +1,12 @@
+{
+  "name": "cinebox",
+  "version": "1.0.0",
+  "description": "Premium cinematic streaming website driven by a reverse-engineered high-performance backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
