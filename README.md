@@ -28,7 +28,7 @@ To spin up your local streaming server, follow these simple steps:
 ### **1. Navigate to the project folder**
 Open your terminal and enter:
 ```bash
-cd "C:\Users\Jason Aguilar\Downloads\Cinebox"
+cd "C:\Users\Downloads\Cinebox"
 ```
 
 ### **2. Start the Cinebox server**
