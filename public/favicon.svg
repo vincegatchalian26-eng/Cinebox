@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Cinebox</title>
+  <rect width="256" height="256" rx="56" fill="#0A0A0B"/>
+  <path fill="#FFFFFF" d="M205.10 76.00 A93.00 93.00 0 1 0 205.10 180.00 L170.28 156.52 A51.00 51.00 0 1 1 170.28 99.48 Z"/>
+  <path fill="#E50914" d="M155 103 L155 153 L198 128 Z"/>
+</svg>

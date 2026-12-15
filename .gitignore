@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Local deployment state
+.wrangler/
+.firebase/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+serviceAccountKey.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local test artifacts
+*.tmp
+*.out.txt
