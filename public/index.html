@@ -923,18 +923,65 @@
     #modal-container #episodes-list .bg-white\/5 { background:#f3f4f6; }
     #modal-container #episodes-list .text-gray-300 { color:#4b5563; }
 
-    footer { background:#fff; border-top-color:#e5e7eb; color:#374151; }
-    footer p.text-white, footer .text-white { color:#141416; }
-    footer p.text-gray-500, footer .text-gray-500 { color:#6b7280; }
-    footer p.text-gray-600, footer .text-gray-600 { color:#9aa0a6; }
-    footer .text-gray-400 { color:#6b7280; }
-    footer .text-gray-300 { color:#374151; }
-    footer .text-gray-700 { color:#c4c8cd; }
-    footer a, footer button { color:#4b5563; }
-    footer a:hover, footer button:hover { color:#e50914 !important; }
-    footer .border-white\/\[0\.06\], footer .border-white\/\[0\.08\] { border-color:#e5e7eb; }
-    footer .bg-white\/\[0\.03\] { background:#f9fafb; }
-    footer .hover\:border-white\/20:hover { border-color:#fca5a5; }
+    /* Corporate footer */
+    .site-footer {
+      background: #fbfbfc;
+      border-top: 1px solid #e5e7eb;
+      box-shadow: inset 0 3px 0 #e50914;
+      color: #374151;
+    }
+    .site-footer .footer-link { color: #4b5563; }
+    .site-footer .footer-link:hover { color: #e50914; }
+    .site-footer .footer-link:focus-visible {
+      outline: 2px solid #8f0e1c;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .site-footer .device-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      background: #fff;
+      color: #6b7280;
+      padding: 0.3rem 0.55rem;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .site-footer .app-badge {
+      background: #141416;
+      color: #fff;
+    }
+    .site-footer .app-badge:hover { background: #000; color: #fff; }
+    .site-footer .social-icon {
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      color: #6b7280;
+    }
+    .site-footer .social-icon:hover {
+      border-color: #fca5a5;
+      background: #fef2f2;
+      color: #e50914;
+    }
+    .site-footer summary { list-style: none; }
+    .site-footer summary::-webkit-details-marker { display: none; }
+    .site-footer summary:focus-visible {
+      outline: 2px solid #8f0e1c;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .site-footer .footer-chevron { transition: transform 180ms ease; }
+    .site-footer details[open] .footer-chevron { transform: rotate(180deg); }
+    @media (min-width: 1024px) {
+      .site-footer details.footer-accordion > summary {
+        pointer-events: none;
+        cursor: default;
+      }
+      .site-footer details.footer-accordion .footer-chevron { display: none; }
+    }
 
     #toast { background:#fff; border-color:#e5e7eb; color:#141416; box-shadow:0 12px 30px rgba(20,20,22,.16); }
 
@@ -1255,70 +1302,188 @@
   </main>
 
   <!-- Corporate footer -->
-  <footer class="border-t border-gray-200 bg-white px-6 md:px-12 pt-12 pb-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.5fr_1fr_1.1fr_1.3fr] lg:gap-x-12">
-        <!-- Brand -->
-        <div class="col-span-2 max-w-sm lg:col-span-1">
-          <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="inline-block" aria-label="Cinebox home">
-            <img src="/logo-dark.png?v=1" alt="Cinebox" class="h-7 w-auto object-contain">
-          </a>
-          <p class="mt-3 text-xs leading-relaxed text-gray-500">Cinebox is a premium streaming destination for film and television, with curated catalogues, 4K HDR playback and cinema-grade sound on every screen.</p>
-          <div class="mt-4 flex items-center gap-2" aria-label="Cinebox on social media">
-            <a href="https://x.com" target="_blank" rel="noopener" aria-label="Cinebox on X" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-gray-400 transition hover:border-white/20 hover:text-white"><i class="fa-brands fa-twitter"></i></a>
-            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Cinebox on Instagram" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-gray-400 transition hover:border-white/20 hover:text-white"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="Cinebox on YouTube" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-gray-400 transition hover:border-white/20 hover:text-white"><i class="fa-brands fa-youtube"></i></a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="Cinebox on LinkedIn" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-gray-400 transition hover:border-white/20 hover:text-white"><i class="fa-brands fa-linkedin-in"></i></a>
+  <footer class="site-footer" aria-labelledby="footer-heading">
+    <h2 id="footer-heading" class="sr-only">Cinebox footer</h2>
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+      <!-- Footer CTA -->
+      <div class="relative mt-8 overflow-hidden rounded-2xl border border-red-100 bg-gradient-to-br from-[#fff7f7] via-white to-white p-5 md:mt-10 md:p-8">
+        <div class="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-brand-red/5 blur-3xl" aria-hidden="true"></div>
+        <div class="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="text-[11px] font-black uppercase tracking-[0.18em] text-brand-red">Cinebox</p>
+            <h3 class="mt-2 text-xl font-extrabold tracking-tight text-[#141416] sm:text-2xl md:text-3xl">Your next great watch is waiting.</h3>
+            <p class="mt-1.5 max-w-xl text-xs leading-relaxed text-gray-600 sm:text-sm">Curated films, binge-worthy series, and animation in 4K HDR &mdash; on the screens you already love.</p>
           </div>
-        </div>
-
-        <!-- Explore -->
-        <nav aria-label="Explore Cinebox">
-          <p class="mb-4 text-[11px] font-black uppercase tracking-[0.16em] text-white">Explore</p>
-          <ul class="space-y-2.5 text-sm font-medium text-gray-400">
-            <li><button type="button" onclick="selectNav('all'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="transition hover:text-white">Home</button></li>
-            <li><button type="button" onclick="selectNav('movie')" class="transition hover:text-white">Movies</button></li>
-            <li><button type="button" onclick="selectNav('tv')" class="transition hover:text-white">TV Shows</button></li>
-            <li><button type="button" onclick="selectNav('animation')" class="transition hover:text-white">Animation</button></li>
-            <li><button type="button" onclick="document.getElementById('mylist-row')?.scrollIntoView({ behavior: 'smooth' });" class="transition hover:text-white">My List</button></li>
-            <li><button type="button" onclick="document.getElementById('continue-row')?.scrollIntoView({ behavior: 'smooth' });" class="transition hover:text-white">Continue Watching</button></li>
-          </ul>
-        </nav>
-
-        <!-- Support -->
-        <div>
-          <p class="mb-4 text-[11px] font-black uppercase tracking-[0.16em] text-white">Support</p>
-          <ul class="space-y-2.5 text-sm font-medium text-gray-400">
-            <li><a href="mailto:support@cinebox.app" class="transition hover:text-white">Help Center</a></li>
-            <li><a href="mailto:support@cinebox.app" class="transition hover:text-white">Account &amp; Billing</a></li>
-            <li><a href="mailto:press@cinebox.app" class="transition hover:text-white">Press Inquiries</a></li>
-            <li><a href="mailto:partners@cinebox.app" class="transition hover:text-white">Content Partners</a></li>
-          </ul>
-        </div>
-
-        <!-- Company -->
-        <div class="col-span-2 lg:col-span-1">
-          <p class="mb-4 text-[11px] font-black uppercase tracking-[0.16em] text-white">Company</p>
-          <address class="text-sm not-italic leading-relaxed text-gray-400">
-            <span class="block font-semibold text-gray-300">Cinebox Media, Inc.</span>
-            <span class="block">1 Market Street, Suite 500</span>
-            <span class="block">San Francisco, CA 94105</span>
-            <span class="block">United States</span>
-          </address>
-          <p class="mt-3 text-[11px] leading-relaxed text-gray-600">Cinebox Media, Inc. is a Delaware corporation. All titles are licensed by their respective rights holders.</p>
+          <div class="flex flex-col gap-2.5 sm:flex-row lg:shrink-0">
+            <button type="button" onclick="selectNav('movie'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-brand-redHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F0E1C] sm:py-3 sm:text-sm">
+              <i class="fa-solid fa-film" aria-hidden="true"></i> Browse movies
+            </button>
+            <button type="button" onclick="selectNav('tv'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-[13px] font-bold text-[#141416] transition hover:border-brand-red hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F0E1C] sm:py-3 sm:text-sm">
+              <i class="fa-solid fa-tv" aria-hidden="true"></i> Explore TV shows
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="mt-10 flex flex-col justify-between gap-3 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center">
-        <p class="text-[11px] text-gray-600">© 2026 Cinebox Media, Inc. All rights reserved. Cinebox and the Cinebox mark are trademarks of Cinebox Media, Inc.</p>
-        <div class="flex items-center gap-4 text-[11px] font-semibold text-gray-500">
-          <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-globe text-gray-600"></i> English (US)</span>
-          <span class="text-gray-700" aria-hidden="true">|</span>
-          <span>4K HDR · Dolby Atmos</span>
+      <!-- Footer navigation -->
+      <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 lg:mt-10 lg:grid-cols-[1.65fr_.9fr_.95fr_.95fr_1.15fr] lg:gap-x-10">
+        <!-- Brand -->
+        <div class="col-span-2 max-w-sm lg:col-span-1">
+          <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="inline-block" aria-label="Cinebox home">
+            <img src="/logo-dark.png?v=1" alt="Cinebox" class="h-7 w-auto object-contain" loading="lazy">
+          </a>
+          <p class="mt-3 text-sm leading-relaxed text-gray-600">Cinebox is a streaming destination for film and television &mdash; curated catalogues, 4K HDR playback, and cinema-grade sound on every screen.</p>
+          <div class="mt-5 flex items-center gap-2" aria-label="Cinebox on social media">
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Cinebox on X" class="social-icon flex h-9 w-9 items-center justify-center rounded-lg transition"><i class="fa-brands fa-twitter" aria-hidden="true"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Cinebox on Instagram" class="social-icon flex h-9 w-9 items-center justify-center rounded-lg transition"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Cinebox on YouTube" class="social-icon flex h-9 w-9 items-center justify-center rounded-lg transition"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Cinebox on LinkedIn" class="social-icon flex h-9 w-9 items-center justify-center rounded-lg transition"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center gap-2">
+            <a href="#" onclick="showToast('The Cinebox app is coming soon.'); return false;" class="app-badge inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition" aria-label="Download Cinebox on the App Store">
+              <i class="fa-brands fa-apple text-lg" aria-hidden="true"></i>
+              <span class="leading-none"><span class="block text-[8px] font-semibold uppercase tracking-[0.12em] text-white/60">Download on the</span><span class="block text-[11px] font-bold">App Store</span></span>
+            </a>
+            <a href="#" onclick="showToast('The Cinebox app is coming soon.'); return false;" class="app-badge inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition" aria-label="Get Cinebox on Google Play">
+              <i class="fa-brands fa-google-play text-base" aria-hidden="true"></i>
+              <span class="leading-none"><span class="block text-[8px] font-semibold uppercase tracking-[0.12em] text-white/60">Get it on</span><span class="block text-[11px] font-bold">Google Play</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Browse -->
+        <nav aria-label="Explore Cinebox">
+          <details class="footer-accordion" data-footer-accordion open>
+            <summary class="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">
+              <span>Browse</span>
+              <i class="footer-chevron fa-solid fa-chevron-down text-[10px] text-gray-400" aria-hidden="true"></i>
+            </summary>
+            <ul class="mt-4 space-y-2.5 text-sm font-medium">
+              <li><button type="button" onclick="selectNav('all'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="footer-link text-left transition">Home</button></li>
+              <li><button type="button" onclick="selectNav('movie')" class="footer-link text-left transition">Movies</button></li>
+              <li><button type="button" onclick="selectNav('tv')" class="footer-link text-left transition">TV Shows</button></li>
+              <li><button type="button" onclick="selectNav('animation')" class="footer-link text-left transition">Animation</button></li>
+              <li><button type="button" onclick="selectNav('all'); setTimeout(() => document.getElementById('top10-row')?.scrollIntoView({ behavior: 'smooth' }), 250);" class="footer-link text-left transition">Top 10</button></li>
+              <li><button type="button" onclick="document.getElementById('mylist-row')?.scrollIntoView({ behavior: 'smooth' });" class="footer-link text-left transition">My List</button></li>
+              <li><button type="button" onclick="document.getElementById('continue-row')?.scrollIntoView({ behavior: 'smooth' });" class="footer-link text-left transition">Continue Watching</button></li>
+            </ul>
+          </details>
+        </nav>
+
+        <!-- Company -->
+        <nav aria-label="Company">
+          <details class="footer-accordion" data-footer-accordion open>
+            <summary class="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">
+              <span>Company</span>
+              <i class="footer-chevron fa-solid fa-chevron-down text-[10px] text-gray-400" aria-hidden="true"></i>
+            </summary>
+            <ul class="mt-4 space-y-2.5 text-sm font-medium">
+              <li><button type="button" onclick="showToast('Cinebox is a premium streaming interface built for film and television fans.');" class="footer-link text-left transition">About Cinebox</button></li>
+              <li><a href="mailto:careers@cinebox.app" class="footer-link transition">Careers</a></li>
+              <li><a href="mailto:press@cinebox.app" class="footer-link transition">Press</a></li>
+              <li><a href="mailto:partners@cinebox.app" class="footer-link transition">Content Partners</a></li>
+              <li><a href="mailto:investors@cinebox.app" class="footer-link transition">Investors</a></li>
+              <li><a href="mailto:legal@cinebox.app" class="footer-link transition">Corporate Information</a></li>
+            </ul>
+            <address class="mt-4 hidden text-[11px] not-italic leading-relaxed text-gray-400 lg:block">
+              Cinebox Media, Inc.<br>
+              1 Market Street, Suite 500<br>
+              San Francisco, CA 94105
+            </address>
+          </details>
+        </nav>
+
+        <!-- Support -->
+        <nav aria-label="Support">
+          <details class="footer-accordion" data-footer-accordion open>
+            <summary class="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">
+              <span>Support</span>
+              <i class="footer-chevron fa-solid fa-chevron-down text-[10px] text-gray-400" aria-hidden="true"></i>
+            </summary>
+            <ul class="mt-4 space-y-2.5 text-sm font-medium">
+              <li><a href="mailto:support@cinebox.app" class="footer-link transition">Help Center</a></li>
+              <li><a href="mailto:support@cinebox.app?subject=Account%20and%20billing" class="footer-link transition">Account &amp; Billing</a></li>
+              <li><button type="button" onclick="showToast('Device management is coming soon.');" class="footer-link text-left transition">Devices</button></li>
+              <li><button type="button" onclick="showToast('Gift cards are coming soon.');" class="footer-link text-left transition">Gift Cards</button></li>
+              <li><a href="mailto:support@cinebox.app?subject=Contact%20Cinebox" class="footer-link transition">Contact Us</a></li>
+              <li><button type="button" onclick="showToast('Speed test is coming soon.');" class="footer-link text-left transition">Speed Test</button></li>
+            </ul>
+          </details>
+        </nav>
+
+        <!-- Legal -->
+        <nav aria-label="Legal">
+          <details class="footer-accordion" data-footer-accordion open>
+            <summary class="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">
+              <span>Legal</span>
+              <i class="footer-chevron fa-solid fa-chevron-down text-[10px] text-gray-400" aria-hidden="true"></i>
+            </summary>
+            <ul class="mt-4 space-y-2.5 text-sm font-medium">
+              <li><button type="button" onclick="showToast('Terms of Use will be published soon.');" class="footer-link text-left transition">Terms of Use</button></li>
+              <li><button type="button" onclick="showToast('Privacy Policy will be published soon.');" class="footer-link text-left transition">Privacy Policy</button></li>
+              <li><button type="button" onclick="showToast('Cookie preferences are managed in your browser settings.');" class="footer-link text-left transition">Cookie Preferences</button></li>
+              <li><a href="mailto:privacy@cinebox.app?subject=Do%20Not%20Sell%20or%20Share%20My%20Personal%20Information" class="footer-link transition">Do Not Sell or Share My Info</a></li>
+              <li><a href="mailto:accessibility@cinebox.app" class="footer-link transition">Accessibility</a></li>
+              <li><button type="button" onclick="showToast('Ad choices are managed by your browser and device settings.');" class="footer-link text-left transition">Ad Choices</button></li>
+            </ul>
+          </details>
+        </nav>
+      </div>
+
+      <!-- Device strip -->
+      <div class="mt-8 flex flex-col gap-4 border-y border-gray-200 py-5 lg:mt-10 lg:flex-row lg:items-center lg:justify-between lg:gap-5 lg:py-6">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <p class="text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">Watch on</p>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-gray-500">
+            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-tv text-gray-400" aria-hidden="true"></i> TV</span>
+            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-laptop text-gray-400" aria-hidden="true"></i> Laptop</span>
+            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-tablet-screen-button text-gray-400" aria-hidden="true"></i> Tablet</span>
+            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-mobile-screen-button text-gray-400" aria-hidden="true"></i> Phone</span>
+            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-gamepad text-gray-400" aria-hidden="true"></i> Console</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="device-tag">4K HDR</span>
+          <span class="device-tag">Dolby Atmos</span>
+          <button type="button" onclick="showToast('All Cinebox systems are operational.')" class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-600 transition hover:text-emerald-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> All systems operational
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-5 lg:py-6">
+        <div class="max-w-3xl space-y-1">
+          <p class="text-[11px] font-medium text-gray-500">© 2026 Cinebox Media, Inc. All rights reserved.</p>
+          <p class="text-[10px] leading-relaxed text-gray-400">Cinebox and the Cinebox mark are trademarks of Cinebox Media, Inc. Cinebox Media, Inc. is a Delaware corporation. All titles are licensed by their respective rights holders.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-gray-500">
+          <button type="button" onclick="showToast('Language switching is coming soon.')" aria-label="Change language" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-[11px] font-semibold text-gray-600 transition hover:border-brand-red/30 hover:text-brand-red">
+            <i class="fa-solid fa-globe text-gray-400" aria-hidden="true"></i> English (US) <i class="fa-solid fa-chevron-down text-[9px] text-gray-400" aria-hidden="true"></i>
+          </button>
+          <span class="hidden h-4 w-px bg-gray-200 sm:block" aria-hidden="true"></span>
+          <button type="button" onclick="showToast('Cookie preferences are managed in your browser settings.')" class="footer-link text-[11px]">Cookie Preferences</button>
+          <span class="h-4 w-px bg-gray-200" aria-hidden="true"></span>
+          <a href="mailto:privacy@cinebox.app?subject=Do%20Not%20Sell%20or%20Share%20My%20Personal%20Information" class="footer-link text-[11px]">Do Not Sell or Share My Info</a>
         </div>
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const footerAccordions = document.querySelectorAll("[data-footer-accordion]");
+      const desktopFooter = window.matchMedia("(min-width: 1024px)");
+      const syncFooterAccordions = () => {
+        footerAccordions.forEach((item) => {
+          item.open = desktopFooter.matches;
+        });
+      };
+      syncFooterAccordions();
+      desktopFooter.addEventListener("change", syncFooterAccordions);
+    })();
+  </script>
 
   <!-- Detailed popup modal panel -->
   <div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-lg opacity-0 pointer-events-none transition-opacity duration-300 px-4" id="detail-modal">
