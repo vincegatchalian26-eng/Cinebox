@@ -1316,10 +1316,10 @@
             <p class="mt-1.5 max-w-xl text-xs leading-relaxed text-gray-600 sm:text-sm">Curated films, binge-worthy series, and animation in 4K HDR &mdash; on the screens you already love.</p>
           </div>
           <div class="flex flex-col gap-2.5 sm:flex-row lg:shrink-0">
-            <button type="button" onclick="selectNav('movie'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-brand-redHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F0E1C] sm:py-3 sm:text-sm">
+            <button type="button" onclick="selectNav('movie'); window.scrollTo({ top: 0, behavior: 'smooth' }); showToast('Showing movies');" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-brand-redHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F0E1C] sm:py-3 sm:text-sm">
               <i class="fa-solid fa-film" aria-hidden="true"></i> Browse movies
             </button>
-            <button type="button" onclick="selectNav('tv'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-[13px] font-bold text-[#141416] transition hover:border-brand-red hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F0E1C] sm:py-3 sm:text-sm">
+            <button type="button" onclick="selectNav('tv'); window.scrollTo({ top: 0, behavior: 'smooth' }); showToast('Showing TV shows');" class="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-[13px] font-bold text-[#141416] transition hover:border-brand-red hover:text-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F0E1C] sm:py-3 sm:text-sm">
               <i class="fa-solid fa-tv" aria-hidden="true"></i> Explore TV shows
             </button>
           </div>
@@ -1327,7 +1327,7 @@
       </div>
 
       <!-- Footer navigation -->
-      <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 lg:mt-10 lg:grid-cols-[1.65fr_.9fr_.95fr_.95fr_1.15fr] lg:gap-x-10">
+      <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 lg:mt-10 lg:grid-cols-[1.65fr_1.15fr] lg:gap-x-10">
         <!-- Brand -->
         <div class="col-span-2 max-w-sm lg:col-span-1">
           <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="inline-block" aria-label="Cinebox home">
@@ -1352,68 +1352,8 @@
           </div>
         </div>
 
-        <!-- Browse -->
-        <nav aria-label="Explore Cinebox">
-          <details class="footer-accordion" data-footer-accordion open>
-            <summary class="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">
-              <span>Browse</span>
-              <i class="footer-chevron fa-solid fa-chevron-down text-[10px] text-gray-400" aria-hidden="true"></i>
-            </summary>
-            <ul class="mt-4 space-y-2.5 text-sm font-medium">
-              <li><button type="button" onclick="selectNav('all'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="footer-link text-left transition">Home</button></li>
-              <li><button type="button" onclick="selectNav('movie')" class="footer-link text-left transition">Movies</button></li>
-              <li><button type="button" onclick="selectNav('tv')" class="footer-link text-left transition">TV Shows</button></li>
-              <li><button type="button" onclick="selectNav('animation')" class="footer-link text-left transition">Animation</button></li>
-              <li><button type="button" onclick="selectNav('all'); setTimeout(() => document.getElementById('top10-row')?.scrollIntoView({ behavior: 'smooth' }), 250);" class="footer-link text-left transition">Top 10</button></li>
-              <li><button type="button" onclick="document.getElementById('mylist-row')?.scrollIntoView({ behavior: 'smooth' });" class="footer-link text-left transition">My List</button></li>
-              <li><button type="button" onclick="document.getElementById('continue-row')?.scrollIntoView({ behavior: 'smooth' });" class="footer-link text-left transition">Continue Watching</button></li>
-            </ul>
-          </details>
-        </nav>
-
-        <!-- Company -->
-        <nav aria-label="Company">
-          <details class="footer-accordion" data-footer-accordion open>
-            <summary class="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">
-              <span>Company</span>
-              <i class="footer-chevron fa-solid fa-chevron-down text-[10px] text-gray-400" aria-hidden="true"></i>
-            </summary>
-            <ul class="mt-4 space-y-2.5 text-sm font-medium">
-              <li><button type="button" onclick="showToast('Cinebox is a premium streaming interface built for film and television fans.');" class="footer-link text-left transition">About Cinebox</button></li>
-              <li><a href="mailto:careers@cinebox.app" class="footer-link transition">Careers</a></li>
-              <li><a href="mailto:press@cinebox.app" class="footer-link transition">Press</a></li>
-              <li><a href="mailto:partners@cinebox.app" class="footer-link transition">Content Partners</a></li>
-              <li><a href="mailto:investors@cinebox.app" class="footer-link transition">Investors</a></li>
-              <li><a href="mailto:legal@cinebox.app" class="footer-link transition">Corporate Information</a></li>
-            </ul>
-            <address class="mt-4 hidden text-[11px] not-italic leading-relaxed text-gray-400 lg:block">
-              Cinebox Media, Inc.<br>
-              1 Market Street, Suite 500<br>
-              San Francisco, CA 94105
-            </address>
-          </details>
-        </nav>
-
-        <!-- Support -->
-        <nav aria-label="Support">
-          <details class="footer-accordion" data-footer-accordion open>
-            <summary class="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">
-              <span>Support</span>
-              <i class="footer-chevron fa-solid fa-chevron-down text-[10px] text-gray-400" aria-hidden="true"></i>
-            </summary>
-            <ul class="mt-4 space-y-2.5 text-sm font-medium">
-              <li><a href="mailto:support@cinebox.app" class="footer-link transition">Help Center</a></li>
-              <li><a href="mailto:support@cinebox.app?subject=Account%20and%20billing" class="footer-link transition">Account &amp; Billing</a></li>
-              <li><button type="button" onclick="showToast('Device management is coming soon.');" class="footer-link text-left transition">Devices</button></li>
-              <li><button type="button" onclick="showToast('Gift cards are coming soon.');" class="footer-link text-left transition">Gift Cards</button></li>
-              <li><a href="mailto:support@cinebox.app?subject=Contact%20Cinebox" class="footer-link transition">Contact Us</a></li>
-              <li><button type="button" onclick="showToast('Speed test is coming soon.');" class="footer-link text-left transition">Speed Test</button></li>
-            </ul>
-          </details>
-        </nav>
-
         <!-- Legal -->
-        <nav aria-label="Legal">
+        <nav aria-label="Legal" class="col-span-2 lg:col-span-1">
           <details class="footer-accordion" data-footer-accordion open>
             <summary class="flex items-center justify-between gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#141416]">
               <span>Legal</span>
@@ -1422,9 +1362,10 @@
             <ul class="mt-4 space-y-2.5 text-sm font-medium">
               <li><button type="button" onclick="showToast('Terms of Use will be published soon.');" class="footer-link text-left transition">Terms of Use</button></li>
               <li><button type="button" onclick="showToast('Privacy Policy will be published soon.');" class="footer-link text-left transition">Privacy Policy</button></li>
+              <li><button type="button" onclick="showToast('DMCA takedown requests: dmca@cinebox.app');" class="footer-link text-left transition">DMCA</button></li>
               <li><button type="button" onclick="showToast('Cookie preferences are managed in your browser settings.');" class="footer-link text-left transition">Cookie Preferences</button></li>
-              <li><a href="mailto:privacy@cinebox.app?subject=Do%20Not%20Sell%20or%20Share%20My%20Personal%20Information" class="footer-link transition">Do Not Sell or Share My Info</a></li>
-              <li><a href="mailto:accessibility@cinebox.app" class="footer-link transition">Accessibility</a></li>
+              <li><button type="button" onclick="showToast('Privacy requests: privacy@cinebox.app');" class="footer-link text-left transition">Do Not Sell or Share My Info</button></li>
+              <li><button type="button" onclick="showToast('Accessibility support: accessibility@cinebox.app');" class="footer-link text-left transition">Accessibility</button></li>
               <li><button type="button" onclick="showToast('Ad choices are managed by your browser and device settings.');" class="footer-link text-left transition">Ad Choices</button></li>
             </ul>
           </details>
@@ -1465,7 +1406,7 @@
           <span class="hidden h-4 w-px bg-gray-200 sm:block" aria-hidden="true"></span>
           <button type="button" onclick="showToast('Cookie preferences are managed in your browser settings.')" class="footer-link text-[11px]">Cookie Preferences</button>
           <span class="h-4 w-px bg-gray-200" aria-hidden="true"></span>
-          <a href="mailto:privacy@cinebox.app?subject=Do%20Not%20Sell%20or%20Share%20My%20Personal%20Information" class="footer-link text-[11px]">Do Not Sell or Share My Info</a>
+          <button type="button" onclick="showToast('Privacy requests: privacy@cinebox.app')" class="footer-link text-[11px] text-left">Do Not Sell or Share My Info</button>
         </div>
       </div>
     </div>
